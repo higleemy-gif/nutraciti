@@ -11,6 +11,7 @@ export default function ProductInfo({ product }: { product: Product }) {
   const [result, setResult] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
   const pills = (product.pills ?? product.active.split(" + ")).filter(Boolean);
+  const badges: readonly string[] = product.details?.badges ?? FEATURE_BADGES;
   const check = () => { const valid = /^[1-9][0-9]{5}$/.test(pin); setOk(valid); setResult(valid ? ("Express delivery available for " + pin + ": arrives in 2-3 business days.") : "Please enter a valid 6-digit Indian PIN code."); };
   return (
     <div className="w-full lg:sticky lg:top-24 flex flex-col gap-space-md">
@@ -23,6 +24,7 @@ export default function ProductInfo({ product }: { product: Product }) {
         <div className="flex items-center gap-2 mb-1.5"><span className="w-3 h-0.5 bg-primary-container"></span><span className="font-label-caps text-label-caps tracking-widest uppercase text-primary-container font-semibold">{product.tag}</span></div>
         <h1 className="font-headline-lg text-headline-lg text-text-heading tracking-tight leading-tight">{product.name}</h1>
         {product.tagline ? (<p className="font-body-md text-body-md text-text-muted italic mt-1">{product.tagline}</p>) : null}
+        {product.details?.description ? (<p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-space-sm">{product.details.description}</p>) : null}
       </div>
       {product.ratingNum > 0 ? (
         <div className="flex items-center gap-space-sm">
@@ -31,7 +33,7 @@ export default function ProductInfo({ product }: { product: Product }) {
         </div>
       ) : null}
       {pills.length > 0 ? (<div className="flex flex-wrap gap-space-xs pt-1">{pills.map((p) => (<span key={p} className="font-mono-clinical text-mono-clinical px-3 py-1 rounded-full bg-surface-card text-secondary font-medium shadow-sm">{p}</span>))}</div>) : null}
-      <ul aria-label="Product features" className="flex flex-wrap gap-x-space-md gap-y-1.5">{FEATURE_BADGES.map((b) => (<li key={b} className="flex items-center gap-1.5 font-mono-clinical text-mono-clinical text-text-heading"><span className="material-symbols-outlined msym-fill text-[16px] text-primary-container">check_circle</span>{b}</li>))}</ul>
+      <ul aria-label="Product features" className="flex flex-wrap gap-x-space-md gap-y-1.5">{badges.map((b) => (<li key={b} className="flex items-center gap-1.5 font-mono-clinical text-mono-clinical text-text-heading"><span className="material-symbols-outlined msym-fill text-[16px] text-primary-container">check_circle</span>{b}</li>))}</ul>
       <div className="p-space-md rounded-xl bg-surface-card shadow-sm space-y-space-xs">
         {tbd ? (
           <>

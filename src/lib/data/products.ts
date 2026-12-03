@@ -26,6 +26,12 @@ function mapRow(r: Row): Product {
   };
 }
 
+// Supabase rows carry no brand, category or PDP copy; take those from the local catalog by slug.
+function withCatalogContent(p: Product): Product {
+  const local = CATALOG.find((c) => c.slug === p.slug);
+  return local ? { ...p, brand: local.brand, category: local.category, details: local.details } : p;
+}
+
 function anon() {
   return createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false } });
 }
@@ -37,7 +43,7 @@ export async function getProducts(): Promise<Product[]> {
   try {
     const { data, error } = await anon().from("products").select(COLS).eq("active", true).eq("archived", false).order("created_at", { ascending: false });
     if (error || !data || data.length === 0) return CATALOG;
-    return (data as Row[]).map(mapRow);
+    return (data as Row[]).map(mapRow).map(withCatalogContent);
   } catch {
     return CATALOG;
   }
@@ -48,7 +54,7 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
   try {
     const { data, error } = await anon().from("products").select(COLS).eq("slug", slug).eq("active", true).eq("archived", false).maybeSingle();
     if (error || !data) return CATALOG.find((p) => p.slug === slug) ?? null;
-    return mapRow(data as Row);
+    return withCatalogContent(mapRow(data as Row));
   } catch {
     return CATALOG.find((p) => p.slug === slug) ?? null;
   }

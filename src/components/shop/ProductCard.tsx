@@ -2,12 +2,24 @@
 
 import { isPriceTbd, PRICE_TBD } from "@/lib/badges";
 
+export type ProductCategory = "Skin Care" | "Hair Care" | "Wellness";
+
+// Long-form PDP content. Products without it keep the generic PDP sections.
+export type ProductDetails = {
+  description: string;
+  benefits: { title: string; body?: string; points?: string[] }[];
+  ingredients: { title: string; items: string[] }[];
+  howToUse: string[];
+  badges: string[];
+};
+
 export type Product = {
   id: string; name: string; tag: string; active: string;
   priceText: string; mrpText: string; off: string;
   ratingText: string; reviews: string; badge: string; img: string;
   priceNum: number; ratingNum: number;
   slug?: string; tagline?: string; pills?: string[]; brand?: string;
+  category?: ProductCategory; details?: ProductDetails;
 };
 
 const badgeClass: Record<string, string> = {

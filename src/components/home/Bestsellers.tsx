@@ -6,7 +6,7 @@ function slugify(s: string) {
 
 export default function Bestsellers() {
   const products = [
-    // Prices are "" until the client sends final pricing (rendered as "Price TBD").
+    // Prices are "" until the client sends final pricing (rendered as PRICE_TBD).
     { tag: "Bestseller", tagClass: "bg-gradient-gold-end text-surface", forText: "For Pigmentation", name: "Luxury Ayurvedic Dark Spot Serum", actives: "Saffron + Licorice Extract", rating: "4.8", reviews: "(1,634)", price: "", mrp: "", off: "", img: "/products/luxury-ayurvedic-dark-spot-serum.jpeg" },
     { tag: "Sun Care", tagClass: "bg-tertiary text-on-tertiary", forText: "For All Skin", name: "Luxury FluidShield Sunscreen", actives: "SPF 50+ PA++++", rating: "4.9", reviews: "(2,110)", price: "", mrp: "", off: "", img: "/products/luxury-fluidshield-sunscreen.png" },
     // Ana jar photo replaced with a placeholder until the client sends the new photo.

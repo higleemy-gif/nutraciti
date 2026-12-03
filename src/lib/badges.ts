@@ -3,7 +3,7 @@
 export const FEATURE_BADGES = ["Blended with Essential Oils", "No Paraben & Sulfate", "No Silicone"] as const;
 
 // Shown wherever a product price is not yet confirmed (price stored as 0).
-export const PRICE_TBD = "Price TBD";
+export const PRICE_TBD = "Price on Request";
 
 export function isPriceTbd(price: number | string | undefined | null): boolean {
   const n = typeof price === "string" ? Number(price.replace(/[^0-9.]/g, "")) : Number(price ?? 0);

@@ -8,6 +8,9 @@ import ScienceSection from "@/components/product/ScienceSection";
 import GoldenRitualSection from "@/components/product/GoldenRitualSection";
 import CompleteRitualSection from "@/components/product/CompleteRitualSection";
 import ReviewsSection from "@/components/product/ReviewsSection";
+import BenefitsTabs from "@/components/product/BenefitsTabs";
+import KeyIngredientsSection from "@/components/product/KeyIngredientsSection";
+import HowToUseSection from "@/components/product/HowToUseSection";
 import { getProductBySlug } from "@/lib/data/products";
 
 export const dynamic = "force-dynamic";
@@ -17,13 +20,14 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!product) return { title: "Product Not Found | Nutraciti International" };
   return {
     title: product.name + " | Nutraciti International",
-    description: (product.tagline ? product.tagline + " " : "") + "Blended with essential oils. Paraben free and silicone free.",
+    description: (product.tagline ? product.tagline + " " : "") + (product.details ? product.details.description.split(". ")[0] + "." : "Blended with essential oils. Paraben free and silicone free."),
   };
 }
 
 export default async function ProductPage({ params }: { params: { slug: string } }) {
   const product = await getProductBySlug(params.slug);
   if (!product) notFound();
+  const details = product.details;
   return (
     <>
       <Header />
@@ -34,10 +38,21 @@ export default async function ProductPage({ params }: { params: { slug: string }
             <div className="lg:col-span-5"><ProductInfo product={product} /></div>
           </div>
         </section>
-        <ScienceSection />
-        <GoldenRitualSection />
+        {details ? (
+          <>
+            <BenefitsTabs benefits={details.benefits} />
+            <KeyIngredientsSection groups={details.ingredients} />
+            <HowToUseSection steps={details.howToUse} />
+            <ScienceSection />
+          </>
+        ) : (
+          <>
+            <ScienceSection />
+            <GoldenRitualSection />
+          </>
+        )}
         <CompleteRitualSection />
-        <ReviewsSection />
+        <ReviewsSection hasReviews={product.ratingNum > 0} productName={product.name} />
       </main>
       <Footer />
     </>

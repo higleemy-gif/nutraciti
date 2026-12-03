@@ -3,6 +3,7 @@ import Header from "@/components/home/Header";
 import Footer from "@/components/home/Footer";
 import ShopContent from "@/components/shop/ShopContent";
 import { getProducts } from "@/lib/data/products";
+import { PRODUCT_CATEGORIES, categorySlug } from "@/lib/categories";
 
 export const dynamic = "force-dynamic";
 
@@ -11,8 +12,10 @@ export const metadata: Metadata = {
   description: "Shop Nutraciti ayurvedic skincare, hair care and wellness. Serums, sunscreen, night cream, body wash and more.",
 };
 
-export default async function ShopPage() {
+export default async function ShopPage({ searchParams }: { searchParams: { category?: string | string[] } }) {
   const products = await getProducts();
+  const requested = typeof searchParams.category === "string" ? searchParams.category : undefined;
+  const initialCategory = PRODUCT_CATEGORIES.find((c) => categorySlug(c) === requested);
   return (
     <>
       <Header />
@@ -32,7 +35,7 @@ export default async function ShopPage() {
             <p className="font-body-md text-body-md text-text-muted mt-space-xs">{products.length} Products</p>
           </div>
         </div>
-        <ShopContent products={products} />
+        <ShopContent products={products} categories={PRODUCT_CATEGORIES} initialCategory={initialCategory} />
       </main>
       <Footer />
     </>

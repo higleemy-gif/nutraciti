@@ -29,8 +29,22 @@ function ReviewCard({ r }: { r: Review }) {
   );
 }
 
-export default function ReviewsSection() {
+export default function ReviewsSection({ hasReviews = true, productName }: { hasReviews?: boolean; productName?: string }) {
   const [filter, setFilter] = useState(0);
+  // New launches have no reviews yet; don't show the sample review data for them.
+  if (!hasReviews) {
+    return (
+      <section id="reviews-section" className="max-w-[1360px] mx-auto w-full px-margin-mobile md:px-margin py-space-xl scroll-mt-28">
+        <div className="space-y-space-lg">
+          <div className="space-y-space-xs"><span className="font-label-caps text-label-caps tracking-widest uppercase text-primary font-semibold">Customer Feedback</span><h2 className="font-headline-lg text-headline-lg text-text-heading">Customer Reviews</h2></div>
+          <div className="p-space-lg rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md text-center sm:text-left">
+            <div><h3 className="font-headline-sm text-headline-sm text-text-heading">No reviews yet</h3><p className="font-body-sm text-body-sm text-on-surface-variant">Be the first to share your experience{productName ? ` with ${productName}` : ""}.</p></div>
+            <button type="button" className="whitespace-nowrap px-space-lg py-3 rounded bg-gradient-gold-end hover:bg-primary-container text-on-primary font-button-text text-button-text uppercase tracking-wider transition-all shadow-sm">Write a Review</button>
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section id="reviews-section" className="max-w-[1360px] mx-auto w-full px-margin-mobile md:px-margin py-space-xl scroll-mt-28">
       <div className="space-y-space-xl">
