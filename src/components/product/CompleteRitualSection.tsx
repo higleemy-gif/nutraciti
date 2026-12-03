@@ -1,9 +1,9 @@
-import { isPriceTbd, PRICE_TBD, PLACEHOLDER_IMG } from "@/lib/badges";
+import { isPriceTbd, PRICE_TBD } from "@/lib/badges";
 
 // Prices are "" until the client sends final pricing (rendered as PRICE_TBD).
 const ITEMS = [
   { img: "/products/ana-ayurvedic-face-mask.png", slug: "ana-ayurvedic-face-mask", step: "PREP", tag: "WEEKLY DETOX", name: "Ana Ayurvedic Face Mask", body: "Detoxifying clay ritual with turmeric and sandalwood.", price: "", size: "100g" },
-  { img: PLACEHOLDER_IMG, slug: "premium-ayurvedic-night-cream", step: "NIGHT", tag: "BARRIER REPAIR", name: "Premium Ayurvedic Night Cream", body: "Overnight renewal with Kumkumadi and retinol.", price: "", size: "50g" },
+  { img: "/products/premium-ayurvedic-night-cream.jpeg", slug: "premium-ayurvedic-night-cream", step: "NIGHT", tag: "BARRIER REPAIR", name: "Premium Ayurvedic Night Cream", body: "Overnight renewal with Kumkumadi and retinol.", price: "", size: "50g" },
   { img: "/products/luxury-fluidshield-sunscreen.png", slug: "luxury-fluidshield-sunscreen", step: "DAYTIME SHIELD", tag: "ZERO WHITE CAST", name: "Luxury FluidShield Sunscreen", body: "Ultralight SPF 50+ with niacinamide and cica extract.", price: "", size: "50ml" },
 ];
 

@@ -1,4 +1,4 @@
-import { isPriceTbd, PRICE_TBD, PLACEHOLDER_IMG } from "@/lib/badges";
+import { isPriceTbd, PRICE_TBD } from "@/lib/badges";
 
 function slugify(s: string) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -9,8 +9,7 @@ export default function Bestsellers() {
     // Prices are "" until the client sends final pricing (rendered as PRICE_TBD).
     { tag: "Bestseller", tagClass: "bg-gradient-gold-end text-surface", forText: "For Pigmentation", name: "Luxury Ayurvedic Dark Spot Serum", actives: "Saffron + Licorice Extract", rating: "4.8", reviews: "(1,634)", price: "", mrp: "", off: "", img: "/products/luxury-ayurvedic-dark-spot-serum.jpeg" },
     { tag: "Sun Care", tagClass: "bg-tertiary text-on-tertiary", forText: "For All Skin", name: "Luxury FluidShield Sunscreen", actives: "SPF 50+ PA++++", rating: "4.9", reviews: "(2,110)", price: "", mrp: "", off: "", img: "/products/luxury-fluidshield-sunscreen.png" },
-    // Ana jar photo replaced with a placeholder until the client sends the new photo.
-    { tag: "Premium", tagClass: "bg-secondary text-surface", forText: "For Anti-Ageing", name: "Premium Ayurvedic Night Cream", actives: "Retinol + Kumkumadi", rating: "4.8", reviews: "(1,355)", price: "", mrp: "", off: "", img: PLACEHOLDER_IMG },
+    { tag: "Premium", tagClass: "bg-secondary text-surface", forText: "For Anti-Ageing", name: "Premium Ayurvedic Night Cream", actives: "Retinol + Kumkumadi", rating: "4.8", reviews: "(1,355)", price: "", mrp: "", off: "", img: "/products/premium-ayurvedic-night-cream.jpeg" },
     { tag: "Clear Skin", tagClass: "bg-primary/80 text-surface", forText: "For Dull Skin", name: "Professional Face Serum", actives: "Vitamin C 15% + Ferulic", rating: "4.7", reviews: "(1,489)", price: "", mrp: "", off: "", img: "/products/professional-face-serum.jpeg" },
   ];
   return (
