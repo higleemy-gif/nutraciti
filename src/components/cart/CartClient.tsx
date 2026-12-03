@@ -4,10 +4,11 @@ import { useMemo, useState } from "react";
 
 type Item = { id: string; name: string; variant: string; active: string; price: number; mrp: number; qty: number; img: string };
 
+// Prices are 0 until the client sends final pricing.
 const INITIAL: Item[] = [
-  { id: "c1", name: "Luxury Ayurvedic Dark Spot Serum", variant: "30ml", active: "SAFFRON + LICORICE", price: 1099, mrp: 1499, qty: 1, img: "/products/luxury-ayurvedic-dark-spot-serum.jpeg" },
-  { id: "c2", name: "Luxury FluidShield Sunscreen", variant: "50ml", active: "SPF 50+ PA++++", price: 599, mrp: 799, qty: 1, img: "/products/luxury-fluidshield-sunscreen.png" },
-  { id: "c3", name: "Professional Face Serum", variant: "30ml", active: "VITAMIN C 15%", price: 799, mrp: 1099, qty: 1, img: "/products/professional-face-serum.jpeg" },
+  { id: "c1", name: "Luxury Ayurvedic Dark Spot Serum", variant: "30ml", active: "SAFFRON + LICORICE", price: 0, mrp: 0, qty: 1, img: "/products/luxury-ayurvedic-dark-spot-serum.jpeg" },
+  { id: "c2", name: "Luxury FluidShield Sunscreen", variant: "50ml", active: "SPF 50+ PA++++", price: 0, mrp: 0, qty: 1, img: "/products/luxury-fluidshield-sunscreen.png" },
+  { id: "c3", name: "Professional Face Serum", variant: "30ml", active: "VITAMIN C 15%", price: 0, mrp: 0, qty: 1, img: "/products/professional-face-serum.jpeg" },
 ];
 
 export default function CartClient() {
@@ -42,13 +43,13 @@ export default function CartClient() {
                   <span className="inline-block mt-1 font-mono-clinical text-[11px] text-bronze bg-background-base border border-border-subtle px-2 py-0.5 rounded">{it.active}</span>
                   <div className="flex items-center justify-between mt-space-sm">
                     <div className="inline-flex items-center border border-border-subtle rounded"><button type="button" aria-label="Decrease" onClick={() => setQty(it.id, -1)} className="w-8 h-8 flex items-center justify-center text-bronze hover:bg-surface-card transition-colors"><span className="material-symbols-outlined text-[18px]">remove</span></button><span className="w-8 text-center font-body-md text-body-md text-text-heading">{it.qty}</span><button type="button" aria-label="Increase" onClick={() => setQty(it.id, 1)} className="w-8 h-8 flex items-center justify-center text-bronze hover:bg-surface-card transition-colors"><span className="material-symbols-outlined text-[18px]">add</span></button></div>
-                    <div className="text-right"><span className="font-headline-sm text-[18px] font-semibold text-text-heading">&#8377;{f(it.price * it.qty)}</span><span className="ml-2 font-body-sm text-[13px] line-through text-text-muted">&#8377;{f(it.mrp * it.qty)}</span></div>
+                    <div className="text-right"><span className="font-headline-sm text-[18px] font-semibold text-text-heading">&#8377;{f(it.price * it.qty)}</span>{it.mrp > it.price ? (<span className="ml-2 font-body-sm text-[13px] line-through text-text-muted">&#8377;{f(it.mrp * it.qty)}</span>) : null}</div>
                   </div>
                 </div>
               </div>
             ))}
           </div>
-          <div className="mt-space-md rounded-lg bg-gradient-to-r from-gold/20 to-surface-card border border-gold/40 px-space-md py-3 flex items-center gap-2"><span className="text-[18px]">&#127881;</span><span className="font-button-text text-button-text uppercase tracking-wider text-bronze">You are saving &#8377;{f(savings)} on this order!</span></div>
+          {savings > 0 ? (<div className="mt-space-md rounded-lg bg-gradient-to-r from-gold/20 to-surface-card border border-gold/40 px-space-md py-3 flex items-center gap-2"><span className="text-[18px]">&#127881;</span><span className="font-button-text text-button-text uppercase tracking-wider text-bronze">You are saving &#8377;{f(savings)} on this order!</span></div>) : null}
         </div>
         <div>
           <div className="lg:sticky lg:top-28 bg-surface-card border border-border-subtle rounded-lg p-space-lg">
@@ -67,7 +68,7 @@ export default function CartClient() {
             </div>
             <a href="/checkout" className="block w-full mt-space-md py-3 rounded bg-gradient-to-r from-gold to-bronze text-on-primary text-center font-button-text text-button-text uppercase tracking-widest hover:opacity-90 transition-opacity">Proceed to Checkout &rarr;</a>
             <div className="mt-space-md flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-text-muted"><span className="font-body-sm text-[11px] flex items-center gap-1"><span className="material-symbols-outlined text-[14px] text-primary-container">lock</span>Secure Checkout</span><span className="font-body-sm text-[11px] flex items-center gap-1"><span className="material-symbols-outlined text-[14px] text-primary-container">sync</span>Easy Returns</span><span className="font-body-sm text-[11px] flex items-center gap-1"><span className="material-symbols-outlined text-[14px] text-primary-container">verified</span>100% Authentic</span></div>
-            <p className="text-center font-body-sm text-[12px] text-bronze mt-space-sm">You saved &#8377;{f(savings)} on this order!</p>
+            {savings > 0 ? (<p className="text-center font-body-sm text-[12px] text-bronze mt-space-sm">You saved &#8377;{f(savings)} on this order!</p>) : null}
           </div>
         </div>
       </div>

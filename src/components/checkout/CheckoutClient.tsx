@@ -11,8 +11,9 @@ export default function CheckoutClient() {
   const [state, setState] = useState("");
   const f = (n: number) => n.toLocaleString("en-IN");
   const onPin = (v: string) => { const p = v.replace(/[^0-9]/g, "").slice(0, 6); setPin(p); if (p.length === 6) { setCity("Bhubaneswar"); setState("Odisha"); } else { setCity(""); setState(""); } };
-  const subtotal = 2497;
-  const discount = 499;
+  // Product prices are 0 until the client sends final pricing.
+  const subtotal = 0;
+  const discount = 0;
   const deliveryFee = delivery === "express" ? 99 : 0;
   const codFee = pay === "cod" ? 40 : 0;
   const total = subtotal - discount + deliveryFee + codFee;
@@ -68,7 +69,7 @@ export default function CheckoutClient() {
             <h2 className="font-label-caps text-label-caps uppercase tracking-widest text-primary-container">Order Summary</h2>
             <div className="mt-space-md space-y-2 font-body-md text-body-md">
               <div className="flex justify-between text-on-surface-variant"><span>Subtotal</span><span className="text-text-heading">&#8377;{f(subtotal)}</span></div>
-              <div className="flex justify-between text-[#2E7D52] font-medium"><span>Discount (SAVE20)</span><span>&minus;&#8377;{f(discount)}</span></div>
+              {discount > 0 ? (<div className="flex justify-between text-[#2E7D52] font-medium"><span>Discount (SAVE20)</span><span>&minus;&#8377;{f(discount)}</span></div>) : null}
               <div className="flex justify-between text-on-surface-variant"><span>Delivery</span><span className={deliveryFee === 0 ? "text-[#2E7D52] font-medium" : "text-text-heading"}>{deliveryFee === 0 ? "FREE" : "\u20B9" + f(deliveryFee)}</span></div>
               {codFee > 0 ? (<div className="flex justify-between text-on-surface-variant"><span>COD Charge</span><span className="text-text-heading">&#8377;{f(codFee)}</span></div>) : null}
             </div>

@@ -1,14 +1,15 @@
 export default function Reviews() {
   const items = [
-    { quote: "The Saffron 24K Elixir transformed my post-monsoon dullness within two weeks. My skin looks plump, soft, and feels genuinely deeply nourished without any midday greasy film.", badge: "14-Day Result", initials: "PM", name: "Priya M.", city: "Bengaluru", role: "Verified Buyer" },
-    { quote: "Living in Mumbai humidity, serums usually feel like a sticky mask. The Nutraciti Niacinamide formula absorbs in literal seconds. My stubborn acne marks faded visibly before a big family wedding.", badge: "Blemish Reset", initials: "AS", name: "Ananya S.", city: "Mumbai", role: "Verified Buyer" },
-    { quote: "As a practicing clinician, I look strictly at formulation balance and lipid barrier mimicry. The Nutraciti Ceramide Souffle is masterfully engineered for sensitized barrier recovery.", badge: "Derm Review", initials: "RK", name: "Dr. Rohit K.", city: "New Delhi", role: "Consultant Dermatologist" },
+    // Draft review text: confirm wording with each reviewer before going live.
+    { quote: "As a doctor, I read every label before I use a product, and I liked that the QORZÉL Age Defying Collagen Cream has no parabens or silicones. The texture is light and absorbs quickly. After a month of using it at night, my skin feels firmer and stays hydrated through the day.", badge: "Collagen Cream", initials: "H", name: "Dr. Hema", city: "Hyderabad", role: "Customer" },
+    { quote: "I was losing a lot of hair after a stressful few months. Six weeks into using the ZÉHÉRA Hair Fall Control Serum, I see far fewer strands on my comb and my scalp feels nourished. It isn't sticky, and the rosemary scent is pleasant.", badge: "Hair Fall Serum", initials: "S", name: "Sandhya", city: "Hyderabad", role: "Customer" },
+    { quote: "Years of coastal sun left me with dark patches on my cheeks. After five weeks with the QORZÉL Brightening serum, the spots look lighter and my skin tone is more even. A few drops are enough, and I have already placed my second order.", badge: "Dark Spot Serum", initials: "V", name: "Vidya", city: "Visakhapatnam", role: "Customer" },
   ];
   return (
     <section className="w-full py-space-xl bg-background-base">
       <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
         <div className="text-center max-w-xl mx-auto mb-space-lg">
-          <span className="font-label-caps text-label-caps uppercase text-primary-container tracking-widest">Clinical Proof & Stories</span>
+          <span className="font-label-caps text-label-caps uppercase text-primary-container tracking-widest">Customer Stories</span>
           <h2 className="font-headline-lg text-headline-lg text-text-heading mt-1">Real Skin. Real Results.</h2>
           <p className="font-body-md text-body-md text-on-surface-variant mt-1">Authentic experiences from our multi-generational community across India.</p>
           <div className="w-12 h-[2px] bg-primary-container mx-auto mt-space-xs"></div>

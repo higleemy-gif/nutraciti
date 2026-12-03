@@ -4,7 +4,6 @@ import TrustStrip from "@/components/home/TrustStrip";
 import CategoryCards from "@/components/home/CategoryCards";
 import Bestsellers from "@/components/home/Bestsellers";
 import IngredientStory from "@/components/home/IngredientStory";
-import SkinQuizCTA from "@/components/home/SkinQuizCTA";
 import Reviews from "@/components/home/Reviews";
 import PressLogos from "@/components/home/PressLogos";
 import InstagramGrid from "@/components/home/InstagramGrid";
@@ -21,7 +20,6 @@ export default function HomePage() {
           <CategoryCards />
           <Bestsellers />
           <IngredientStory />
-          <SkinQuizCTA />
           <Reviews />
           <PressLogos />
           <InstagramGrid />

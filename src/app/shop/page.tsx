@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Shop All Products | Nutraciti International",
-  description: "Shop Nutraciti ayurvedic skincare, hair care and wellness. Serums, sunscreen, night cream, body wash and more. Free shipping above Rs 499.",
+  description: "Shop Nutraciti ayurvedic skincare, hair care and wellness. Serums, sunscreen, night cream, body wash and more.",
 };
 
 export default async function ShopPage() {

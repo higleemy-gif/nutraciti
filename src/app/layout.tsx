@@ -9,8 +9,8 @@ const hanken = Hanken_Grotesk({ subsets: ["latin"], display: "swap", variable: "
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], display: "swap", variable: "--font-jetbrains" });
 
 export const metadata: Metadata = {
-  title: "Nutraciti International | Science-backed Skincare for Indian Skin",
-  description: "Dermatologist-tested, clean botanical skincare crafted for Indian skin and climate. Free shipping above Rs 499. COD available.",
+  title: "Nutraciti International | Nature-Inspired, Science-Led Skin & Hair Care",
+  description: "Skin and hair care by Nutraciti International, blended with essential oils. Paraben free, silicone free, with no harmful chemicals included.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

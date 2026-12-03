@@ -1,3 +1,6 @@
+import { Fragment } from "react";
+import { FEATURE_BADGES } from "@/lib/badges";
+
 export default function Hero() {
   return (
     <section className="w-full bg-surface-card overflow-hidden">
@@ -9,17 +12,18 @@ export default function Hero() {
               <span className="font-label-caps text-label-caps uppercase text-primary-container tracking-[0.14em]">NEW COLLECTION &mdash; MONSOON GLOW</span>
             </div>
             <h1 className="font-display-hero text-display-hero text-text-heading tracking-tight leading-[1.08] max-w-xl">Skin That Speaks for Itself.</h1>
-            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-lg leading-relaxed">Science-backed. Nature-rooted. Crafted specifically for Indian skin across tropical humidity and dry heat.</p>
+            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-lg leading-relaxed">Science-backed. Nature-rooted.</p>
             <div className="flex flex-wrap items-center gap-space-sm pt-space-xs">
               <a className="px-space-lg py-space-sm bg-primary-container text-surface-container-lowest font-button-text text-button-text uppercase tracking-widest rounded transition-all duration-300 shadow-[0_4px_20px_rgba(204,156,82,0.3)] hover:bg-gradient-gold-end hover:shadow-none hover:-translate-y-0.5" href="/shop">Shop Everyday Care</a>
               <a className="px-space-lg py-space-sm bg-transparent text-secondary border border-secondary font-button-text text-button-text uppercase tracking-widest rounded transition-all duration-300 hover:bg-surface-container-high hover:-translate-y-0.5" href="/shop">Explore Premium</a>
             </div>
             <div className="pt-space-md mt-space-sm border-t border-border-subtle flex flex-wrap items-center gap-x-space-md gap-y-2 text-on-surface-variant font-mono-clinical text-mono-clinical">
-              <div className="flex items-center gap-1.5"><span className="material-symbols-outlined msym-fill text-[16px] text-primary-container">verified</span><span>Dermatologist Tested</span></div>
-              <span className="text-outline-variant hidden sm:inline">&bull;</span>
-              <div className="flex items-center gap-1.5"><span className="material-symbols-outlined msym-fill text-[16px] text-primary-container">spa</span><span>No Parabens &amp; Sulfates</span></div>
-              <span className="text-outline-variant hidden sm:inline">&bull;</span>
-              <div className="flex items-center gap-1.5"><span className="material-symbols-outlined msym-fill text-[16px] text-primary-container">wb_sunny</span><span>Made for Indian Climate</span></div>
+              {FEATURE_BADGES.map((b, i) => (
+                <Fragment key={b}>
+                  {i > 0 ? (<span className="text-outline-variant hidden sm:inline">&bull;</span>) : null}
+                  <div className="flex items-center gap-1.5"><span className="material-symbols-outlined msym-fill text-[16px] text-primary-container">check_circle</span><span>{b}</span></div>
+                </Fragment>
+              ))}
             </div>
           </div>
           <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end">
@@ -27,8 +31,8 @@ export default function Hero() {
               <img alt="Nutraciti International skincare banner" className="w-full h-full object-cover object-center transform scale-105 hover:scale-100 transition-transform duration-700 ease-out" src="/images/hero-banner.jpeg" />
               <div className="absolute inset-0 bg-gradient-to-t from-text-heading/40 via-transparent to-transparent pointer-events-none"></div>
               <div className="absolute bottom-4 left-4 right-4 bg-background-base/90 backdrop-blur-md px-space-md py-space-sm rounded-lg border border-border-subtle/80 flex items-center justify-between">
-                <div className="flex flex-col"><span className="font-mono-clinical text-[11px] text-primary tracking-wider uppercase">Clinical Efficacy</span><span className="font-headline-sm text-[16px] text-text-heading leading-tight">+94% Hydration &amp; Tone Balance</span></div>
-                <span className="px-2 py-1 rounded bg-primary/10 text-primary font-mono-clinical text-[10px] uppercase font-semibold">14 Days</span>
+                <div className="flex flex-col"><span className="font-mono-clinical text-[11px] text-primary tracking-wider uppercase">QORZÉL™ &amp; ZÉHÉRA™</span><span className="font-headline-sm text-[16px] text-text-heading leading-tight">Nature-Inspired. Science-Led.</span></div>
+                <span className="px-2 py-1 rounded bg-primary/10 text-primary font-mono-clinical text-[10px] uppercase font-semibold">Made in India</span>
               </div>
             </div>
           </div>

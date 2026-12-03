@@ -27,7 +27,7 @@ export default function LoginFlow() {
         <div className="bg-surface-card rounded-lg shadow-[0_8px_40px_rgba(126,83,30,0.12)] p-8 sm:p-10">
           <span className="font-label-caps text-label-caps uppercase text-primary-container tracking-widest">Welcome to Nutraciti</span>
           <h1 className="font-display-hero text-[32px] leading-tight text-text-heading mt-1">Sign In or Create Account</h1>
-          <p className="font-body-md text-body-md text-text-muted mt-1">Join 50,000+ Indians on their skincare journey.</p>
+          <p className="font-body-md text-body-md text-text-muted mt-1">Sign in to start your skincare journey.</p>
           <p className="font-label-caps text-[11px] uppercase tracking-wider text-primary-container mt-space-lg mb-2">Continue with phone number</p>
           <div className="flex gap-2">
             <span className="inline-flex items-center gap-1 px-3 rounded border border-border-subtle bg-background-base font-body-md text-body-md text-text-heading">+91</span>

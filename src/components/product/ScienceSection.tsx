@@ -1,6 +1,6 @@
 const PILLARS = [
-  { icon: "science", level: "CLINICALLY TESTED", name: "Dermatologist Validated", body: "Every formula is evaluated across diverse Indian skin tones for efficacy and tolerance before launch.", stat: "Tested on 8 skin tones" },
-  { icon: "spa", level: "CLEAN ACTIVES", name: "Ayurveda, Refined by Science", body: "Cold-pressed botanical adaptogens paired with high-potency clinical actives, with no parabens or sulphates.", stat: "No parabens or sulphates" },
+  { icon: "recommend", level: "DERMATOLOGIST CHOICE", name: "Gentle, Everyday Care", body: "Thoughtfully formulated with skin-friendly ingredients for daily skin and hair care routines.", stat: "Dermatologist Choice" },
+  { icon: "water_drop", level: "BLENDED WITH ESSENTIAL OILS", name: "Ayurveda, Refined by Science", body: "Ayurvedic botanicals and essential oils paired with modern cosmetic actives. Paraben free, silicone free, no harmful chemicals included.", stat: "No paraben, sulfate or silicone" },
   { icon: "wb_sunny", level: "MADE FOR INDIA", name: "Built for Indian Climate", body: "Lightweight, fast-absorbing textures engineered for humidity, heat, and pollution across seasons.", stat: "Humidity-proof textures" },
 ];
 
@@ -10,7 +10,7 @@ export default function ScienceSection() {
       <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin space-y-space-xl">
         <div className="text-center max-w-2xl mx-auto space-y-space-xs">
           <div className="inline-flex items-center gap-2 mb-1"><span className="w-4 h-0.5 bg-primary-container"></span><span className="font-label-caps text-label-caps tracking-widest uppercase text-primary font-semibold">The Science Behind It</span><span className="w-4 h-0.5 bg-primary-container"></span></div>
-          <h2 className="font-headline-lg text-headline-lg text-text-heading">Clinically Proven, Ayurveda Refined</h2>
+          <h2 className="font-headline-lg text-headline-lg text-text-heading">Nature-Inspired, Science-Led</h2>
           <p className="font-headline-sm text-headline-sm text-secondary italic font-normal">Ancient botanicals, meet modern dermatology</p>
           <p className="font-body-md text-body-md text-on-surface-variant pt-2">Engineered to target pigmentation, dullness, and environmental stress, tailored for South Asian dermal physiology.</p>
         </div>

@@ -1,4 +1,6 @@
 import Logo from "@/components/Logo";
+import XLogo from "@/components/icons/XLogo";
+import { MALAYSIA_OFFICE, X_URL } from "@/lib/site";
 
 export default function Footer() {
   const quick = ["Shop All", "Bestsellers", "Monsoon Care", "Everyday Essentials", "Gift Sets", "Lab Science"];
@@ -11,8 +13,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-space-xl">
           <div className="space-y-space-md">
             <Logo variant="footer" />
-            <p className="font-body-sm text-body-sm text-outline-variant max-w-sm">Science-backed skincare, rooted in nature, crafted for Indian skin.</p>
-            <div className="flex items-center gap-space-sm pt-space-xs">{socials.map((ic) => (<a key={ic} aria-label="Social link" className="w-8 h-8 rounded-full border border-outline-variant/30 flex items-center justify-center text-outline-variant hover:text-primary-container hover:border-primary-container transition-colors" href="#"><span className="material-symbols-outlined text-[16px]">{ic}</span></a>))}</div>
+            <p className="font-body-sm text-body-sm text-outline-variant max-w-sm">Science-backed skincare, rooted in nature.</p>
+            <div className="flex items-center gap-space-sm pt-space-xs">{socials.map((ic) => (<a key={ic} aria-label="Social link" className="w-8 h-8 rounded-full border border-outline-variant/30 flex items-center justify-center text-outline-variant hover:text-primary-container hover:border-primary-container transition-colors" href="#"><span className="material-symbols-outlined text-[16px]">{ic}</span></a>))}<a aria-label="Nutraciti on X (Twitter)" href={X_URL} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full border border-outline-variant/30 flex items-center justify-center text-outline-variant hover:text-primary-container hover:border-primary-container transition-colors"><XLogo className="w-[13px] h-[13px]" /></a></div>
+            <div className="pt-space-xs"><h3 className="font-label-caps text-label-caps uppercase tracking-widest text-primary-container">Malaysia Office</h3><address className="not-italic font-body-sm text-body-sm text-outline-variant mt-space-xs">{MALAYSIA_OFFICE.map((line) => (<span key={line} className="block">{line}</span>))}</address></div>
           </div>
           <div className="space-y-space-md"><h3 className="font-label-caps text-label-caps uppercase tracking-widest text-primary-container">Quick Links</h3><ul className="space-y-space-xs">{quick.map((l) => (<li key={l} className="py-0.5"><a className="font-body-sm text-body-sm text-outline-variant hover:text-surface transition-colors" href="#">{l}</a></li>))}</ul></div>
           <div className="space-y-space-md"><h3 className="font-label-caps text-label-caps uppercase tracking-widest text-primary-container">Customer Care</h3><ul className="space-y-space-xs">{care.map((l) => (<li key={l} className="py-0.5"><a className="font-body-sm text-body-sm text-outline-variant hover:text-surface transition-colors" href="#">{l}</a></li>))}</ul></div>

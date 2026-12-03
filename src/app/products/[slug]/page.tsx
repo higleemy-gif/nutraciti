@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!product) return { title: "Product Not Found | Nutraciti International" };
   return {
     title: product.name + " | Nutraciti International",
-    description: (product.tagline ? product.tagline + " " : "") + "Dermatologist-tested, crafted for Indian skin. Free shipping above Rs 499.",
+    description: (product.tagline ? product.tagline + " " : "") + "Blended with essential oils. Paraben free and silicone free.",
   };
 }
 

@@ -1,19 +1,23 @@
+import { isPriceTbd, PRICE_TBD, PLACEHOLDER_IMG } from "@/lib/badges";
+
 function slugify(s: string) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
 export default function Bestsellers() {
   const products = [
-    { tag: "Bestseller", tagClass: "bg-gradient-gold-end text-surface", forText: "For Pigmentation", name: "Luxury Ayurvedic Dark Spot Serum", actives: "Saffron + Licorice Extract", rating: "4.8", reviews: "(1,634)", price: "1,099", mrp: "1,499", off: "26% OFF", img: "/products/luxury-ayurvedic-dark-spot-serum.jpeg" },
-    { tag: "Sun Care", tagClass: "bg-tertiary text-on-tertiary", forText: "For All Skin", name: "Luxury FluidShield Sunscreen", actives: "SPF 50+ PA++++", rating: "4.9", reviews: "(2,110)", price: "599", mrp: "799", off: "25% OFF", img: "/products/luxury-fluidshield-sunscreen.png" },
-    { tag: "Premium", tagClass: "bg-secondary text-surface", forText: "For Anti-Ageing", name: "Premium Ayurvedic Night Cream", actives: "Retinol + Kumkumadi", rating: "4.8", reviews: "(1,355)", price: "1,199", mrp: "1,599", off: "25% OFF", img: "/products/premium-ayurvedic-night-cream.jpeg" },
-    { tag: "Clear Skin", tagClass: "bg-primary/80 text-surface", forText: "For Dull Skin", name: "Professional Face Serum", actives: "Vitamin C 15% + Ferulic", rating: "4.7", reviews: "(1,489)", price: "799", mrp: "1,099", off: "27% OFF", img: "/products/professional-face-serum.jpeg" },
+    // Prices are "" until the client sends final pricing (rendered as "Price TBD").
+    { tag: "Bestseller", tagClass: "bg-gradient-gold-end text-surface", forText: "For Pigmentation", name: "Luxury Ayurvedic Dark Spot Serum", actives: "Saffron + Licorice Extract", rating: "4.8", reviews: "(1,634)", price: "", mrp: "", off: "", img: "/products/luxury-ayurvedic-dark-spot-serum.jpeg" },
+    { tag: "Sun Care", tagClass: "bg-tertiary text-on-tertiary", forText: "For All Skin", name: "Luxury FluidShield Sunscreen", actives: "SPF 50+ PA++++", rating: "4.9", reviews: "(2,110)", price: "", mrp: "", off: "", img: "/products/luxury-fluidshield-sunscreen.png" },
+    // Ana jar photo replaced with a placeholder until the client sends the new photo.
+    { tag: "Premium", tagClass: "bg-secondary text-surface", forText: "For Anti-Ageing", name: "Premium Ayurvedic Night Cream", actives: "Retinol + Kumkumadi", rating: "4.8", reviews: "(1,355)", price: "", mrp: "", off: "", img: PLACEHOLDER_IMG },
+    { tag: "Clear Skin", tagClass: "bg-primary/80 text-surface", forText: "For Dull Skin", name: "Professional Face Serum", actives: "Vitamin C 15% + Ferulic", rating: "4.7", reviews: "(1,489)", price: "", mrp: "", off: "", img: "/products/professional-face-serum.jpeg" },
   ];
   return (
     <section className="w-full py-space-xl bg-surface-card border-t border-border-subtle">
       <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-space-lg">
-          <div><span className="font-label-caps text-label-caps uppercase text-primary-container tracking-widest">Dermatologist Recommended</span><h2 className="font-headline-lg text-headline-lg text-text-heading mt-1">Our Bestsellers</h2><p className="font-body-md text-body-md text-on-surface-variant mt-1">Formulated for visible radiance in 14 days without sensitization.</p></div>
+          <div><span className="font-label-caps text-label-caps uppercase text-primary-container tracking-widest">Dermatologist Choice</span><h2 className="font-headline-lg text-headline-lg text-text-heading mt-1">Our Bestsellers</h2><p className="font-body-md text-body-md text-on-surface-variant mt-1">Formulated for visible radiance in 14 days without sensitization.</p></div>
           <a href="/shop" className="hidden sm:inline-flex items-center gap-1 mt-4 md:mt-0 font-button-text text-button-text uppercase tracking-wider text-primary hover:text-primary-container transition-colors">View All <span className="material-symbols-outlined text-[18px]">arrow_forward</span></a>
         </div>
         <div className="flex lg:grid lg:grid-cols-4 gap-gutter overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
@@ -35,7 +39,11 @@ export default function Bestsellers() {
                 </div>
               </div>
               <div className="p-space-md pt-0 space-y-3">
-                <div className="flex items-baseline gap-2"><span className="font-headline-sm text-headline-sm font-semibold text-text-heading">&#8377;{p.price}</span><span className="font-body-sm text-body-sm line-through text-text-muted">&#8377;{p.mrp}</span><span className="font-mono-clinical text-[11px] text-accent-alert font-bold uppercase">{p.off}</span></div>
+                {isPriceTbd(p.price) ? (
+                  <div className="flex items-baseline gap-2"><span className="font-headline-sm text-headline-sm font-semibold text-text-heading">{PRICE_TBD}</span></div>
+                ) : (
+                  <div className="flex items-baseline gap-2"><span className="font-headline-sm text-headline-sm font-semibold text-text-heading">&#8377;{p.price}</span><span className="font-body-sm text-body-sm line-through text-text-muted">&#8377;{p.mrp}</span><span className="font-mono-clinical text-[11px] text-accent-alert font-bold uppercase">{p.off}</span></div>
+                )}
                 <button className="w-full bg-primary-container text-on-primary-container font-button-text text-button-text uppercase py-2 rounded transition-colors duration-200 hover:bg-gradient-gold-end hover:text-on-primary flex items-center justify-center gap-2" type="button"><span className="material-symbols-outlined text-[16px]">shopping_bag</span> Add to Cart</button>
               </div>
             </div>

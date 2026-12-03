@@ -15,7 +15,7 @@ export default function ProductGallery({ images, name, badge }: { images: string
         </div>
         <img alt={name} src={list[idx]} className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
         <div className="absolute bottom-space-md left-space-md right-space-md px-space-md py-space-xs bg-background-base/85 backdrop-blur-md rounded-lg flex items-center justify-between text-on-surface-variant">
-          <div className="flex items-center gap-2"><span className="material-symbols-outlined text-primary text-[18px]">verified</span><span className="font-mono-clinical text-mono-clinical text-text-heading">100% AUTHENTIC &bull; DERMATOLOGIST TESTED</span></div>
+          <div className="flex items-center gap-2"><span className="material-symbols-outlined text-primary text-[18px]">verified</span><span className="font-mono-clinical text-mono-clinical text-text-heading">100% AUTHENTIC</span></div>
           <span className="font-label-caps text-[10px] tracking-wider text-primary uppercase hidden sm:inline">Made in India</span>
         </div>
       </div>

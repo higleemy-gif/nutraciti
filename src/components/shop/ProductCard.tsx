@@ -1,11 +1,13 @@
 "use client";
 
+import { isPriceTbd, PRICE_TBD } from "@/lib/badges";
+
 export type Product = {
   id: string; name: string; tag: string; active: string;
   priceText: string; mrpText: string; off: string;
   ratingText: string; reviews: string; badge: string; img: string;
   priceNum: number; ratingNum: number;
-  slug?: string; tagline?: string; pills?: string[];
+  slug?: string; tagline?: string; pills?: string[]; brand?: string;
 };
 
 const badgeClass: Record<string, string> = {
@@ -33,9 +35,13 @@ export default function ProductCard({ product, saved, onToggle }: { product: Pro
       <div className="p-space-md flex flex-col gap-2 flex-1">
         <span className="self-start inline-flex items-center rounded-full border border-primary-container/60 text-primary px-2.5 py-0.5 font-label-caps text-[10px] uppercase tracking-wider">{product.tag}</span>
         <a href={href} className="hover:text-primary transition-colors"><h3 className="font-body-md text-[16px] font-semibold text-text-heading leading-snug line-clamp-2">{product.name}</h3></a>
-        <span className="font-mono-clinical text-[11px] text-primary uppercase">{product.active}</span>
-        <div className="flex items-center gap-1.5"><span className="material-symbols-outlined msym-fill text-[16px] text-primary-container">star</span><span className="font-mono-clinical text-mono-clinical font-bold text-text-heading">{product.ratingText}</span><span className="font-body-sm text-[12px] text-text-muted">{product.reviews}</span></div>
-        <div className="flex items-baseline gap-2 mt-auto pt-1"><span className="font-headline-sm text-[18px] font-semibold text-text-heading">&#8377;{product.priceText}</span><span className="font-body-sm text-[13px] line-through text-text-muted">&#8377;{product.mrpText}</span><span className="font-mono-clinical text-[11px] text-accent-alert font-bold uppercase">{product.off}</span></div>
+        {product.active ? (<span className="font-mono-clinical text-[11px] text-primary uppercase">{product.active}</span>) : null}
+        {product.ratingNum > 0 ? (<div className="flex items-center gap-1.5"><span className="material-symbols-outlined msym-fill text-[16px] text-primary-container">star</span><span className="font-mono-clinical text-mono-clinical font-bold text-text-heading">{product.ratingText}</span><span className="font-body-sm text-[12px] text-text-muted">{product.reviews}</span></div>) : null}
+        {isPriceTbd(product.priceNum) ? (
+          <div className="flex items-baseline gap-2 mt-auto pt-1"><span className="font-headline-sm text-[18px] font-semibold text-text-heading">{PRICE_TBD}</span></div>
+        ) : (
+          <div className="flex items-baseline gap-2 mt-auto pt-1"><span className="font-headline-sm text-[18px] font-semibold text-text-heading">&#8377;{product.priceText}</span><span className="font-body-sm text-[13px] line-through text-text-muted">&#8377;{product.mrpText}</span><span className="font-mono-clinical text-[11px] text-accent-alert font-bold uppercase">{product.off}</span></div>
+        )}
         <div className="mt-2 lg:opacity-0 lg:translate-y-1 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 transition-all duration-300">
           <button type="button" className="w-full bg-gradient-gold-end text-on-primary font-button-text text-button-text uppercase tracking-[0.10em] py-2.5 rounded hover:bg-primary-container transition-colors flex items-center justify-center gap-2"><span className="material-symbols-outlined text-[16px]">shopping_bag</span> Add to Cart</button>
         </div>

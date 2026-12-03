@@ -34,7 +34,7 @@ export default function ReviewsSection() {
   return (
     <section id="reviews-section" className="max-w-[1360px] mx-auto w-full px-margin-mobile md:px-margin py-space-xl scroll-mt-28">
       <div className="space-y-space-xl">
-        <div className="space-y-space-xs"><span className="font-label-caps text-label-caps tracking-widest uppercase text-primary font-semibold">Verified Clinical Feedback</span><h2 className="font-headline-lg text-headline-lg text-text-heading">Customer Reviews &amp; Clinical Results</h2></div>
+        <div className="space-y-space-xs"><span className="font-label-caps text-label-caps tracking-widest uppercase text-primary font-semibold">Customer Feedback</span><h2 className="font-headline-lg text-headline-lg text-text-heading">Customer Reviews</h2></div>
         <div className="p-space-lg md:p-space-xl rounded-xl bg-surface-card shadow-sm grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
           <div className="md:col-span-4 text-center md:text-left space-y-1 border-b md:border-b-0 md:border-r border-border-subtle pb-space-md md:pb-0 md:pr-space-lg">
             <div className="font-display-hero text-display-hero text-text-heading leading-none">4.9</div>
@@ -51,7 +51,7 @@ export default function ReviewsSection() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">{REVIEWS.map((r) => (<ReviewCard key={r.name} r={r} />))}</div>
         <div className="p-space-lg rounded-xl bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md text-center sm:text-left">
-          <div><h4 className="font-headline-sm text-headline-sm text-text-heading">Have you experienced the Golden Youth Serum?</h4><p className="font-body-sm text-body-sm text-on-surface-variant">Share your clinical journey with our dermatologist research board and receive 200 Glow Club coins.</p></div>
+          <div><h4 className="font-headline-sm text-headline-sm text-text-heading">Have you experienced the Golden Youth Serum?</h4><p className="font-body-sm text-body-sm text-on-surface-variant">Share your experience with our community and receive 200 Glow Club coins.</p></div>
           <button type="button" className="whitespace-nowrap px-space-lg py-3 rounded bg-gradient-gold-end hover:bg-primary-container text-on-primary font-button-text text-button-text uppercase tracking-wider transition-all shadow-sm">Write a Review</button>
         </div>
       </div>
