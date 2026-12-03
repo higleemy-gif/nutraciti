@@ -1,0 +1,40 @@
+name: Deploy to Coolify
+
+# Triggers a Coolify deployment on every push to main.
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   COOLIFY_DEPLOY_WEBHOOK  - Deploy Webhook URL from the Coolify application (Webhooks tab)
+#   COOLIFY_TOKEN           - Coolify API token with the "deploy" permission
+# Until both are set, the job skips instead of failing.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: coolify-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      COOLIFY_DEPLOY_WEBHOOK: ${{ secrets.COOLIFY_DEPLOY_WEBHOOK }}
+      COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+    steps:
+      - name: Skip when Coolify secrets are missing
+        if: env.COOLIFY_DEPLOY_WEBHOOK == '' || env.COOLIFY_TOKEN == ''
+        run: echo "::warning::COOLIFY_DEPLOY_WEBHOOK and COOLIFY_TOKEN repository secrets are not set. Skipping deploy."
+
+      - name: Trigger Coolify deployment
+        if: env.COOLIFY_DEPLOY_WEBHOOK != '' && env.COOLIFY_TOKEN != ''
+        run: |
+          status=$(curl --silent --show-error --output response.json --write-out "%{http_code}" \
+            --request POST "$COOLIFY_DEPLOY_WEBHOOK" \
+            --header "Authorization: Bearer $COOLIFY_TOKEN")
+          cat response.json; echo
+          if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
+            echo "::error::Coolify returned HTTP $status"
+            exit 1
+          fi
