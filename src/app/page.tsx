@@ -2,14 +2,26 @@ import Header from "@/components/home/Header";
 import Hero from "@/components/home/Hero";
 import TrustStrip from "@/components/home/TrustStrip";
 import CategoryCards from "@/components/home/CategoryCards";
-import Bestsellers from "@/components/home/Bestsellers";
-import IngredientStory from "@/components/home/IngredientStory";
-import Reviews from "@/components/home/Reviews";
-import PressLogos from "@/components/home/PressLogos";
-import InstagramGrid from "@/components/home/InstagramGrid";
+import FeaturedProducts from "@/components/home/FeaturedProducts";
+import WhyNutraciti from "@/components/home/WhyNutraciti";
+import FollowNutraciti from "@/components/home/FollowNutraciti";
 import Footer from "@/components/home/Footer";
+import { getProducts } from "@/lib/data/products";
+import { FEATURED_COUNT } from "@/lib/products";
+import { pageMetadata } from "@/lib/seo";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export const metadata = pageMetadata({
+  title: "Nutraciti | Skin and Hair Care Inspired by Ayurveda",
+  description: "Skin care and hair care inspired by Ayurveda, made in India in a facility certified to ISO 9001:2015, ISO 22716 and WHO-GMP.",
+  path: "/",
+});
+
+// Homepage sections from guide 6. Removed: Skin Quiz banner, testimonials, press logos,
+// Instagram counts and the "Biocompatible Formulations" ingredient cards.
+export default async function HomePage() {
+  const products = await getProducts();
   return (
     <>
       <Header />
@@ -18,11 +30,9 @@ export default function HomePage() {
           <Hero />
           <TrustStrip />
           <CategoryCards />
-          <Bestsellers />
-          <IngredientStory />
-          <Reviews />
-          <PressLogos />
-          <InstagramGrid />
+          <FeaturedProducts products={products.slice(0, FEATURED_COUNT)} />
+          <WhyNutraciti />
+          <FollowNutraciti />
         </div>
       </main>
       <Footer />

@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import Header from "@/components/home/Header";
 import Footer from "@/components/home/Footer";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Careers | Nutraciti International",
   description: "Work with Nutraciti International, a beauty, wellness and personal-care company.",
-};
+  path: "/career",
+});
 
 // Placeholder page: replace with openings and a careers email once the client provides them.
 export default function CareerPage() {

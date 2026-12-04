@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import Header from "@/components/home/Header";
 import Footer from "@/components/home/Footer";
 import AboutContent from "@/components/about/AboutContent";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us | Nutraciti International",
-  description: "Nutraciti International is a beauty, wellness and personal-care company blending traditional wellness with modern science. Science-led, nature-inspired.",
-};
+export const metadata = pageMetadata({
+  title: "About Nutraciti International | Skin, Hair and Wellness Care",
+  description: "Nutraciti International is a beauty, wellness and personal-care company combining traditional wellness with modern science. Learn about our approach and certifications.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

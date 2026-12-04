@@ -1,21 +1,13 @@
-import type { Metadata } from "next";
-import Header from "@/components/home/Header";
-import Footer from "@/components/home/Footer";
-import WishlistClient from "@/components/wishlist/WishlistClient";
+import OrderingClosed from "@/components/content/OrderingClosed";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Your Wishlist | Nutraciti International",
-  description: "Products you have saved to revisit and buy later.",
-};
+export const metadata = pageMetadata({
+  title: "Your Wishlist | Nutraciti",
+  description: "Products you have saved on Nutraciti.",
+  path: "/wishlist",
+  noindex: true,
+});
 
 export default function WishlistPage() {
-  return (
-    <>
-      <Header />
-      <main className="w-full bg-background-base flex-1">
-        <WishlistClient />
-      </main>
-      <Footer />
-    </>
-  );
+  return <OrderingClosed title="Your wishlist" message="Saving products to a wishlist is not available yet." />;
 }
