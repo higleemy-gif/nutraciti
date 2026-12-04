@@ -51,6 +51,17 @@ export const FACILITY_LICENCES = [
 // status is left out until the owner confirms "registered" or "applied for".
 export const COMPANY_REGISTRATIONS = ["GST registered", "MSME registered"] as const;
 
+// The company's own FSSAI registration, from the Registration ID Card the owner supplied.
+// Shown in the Company card on the About page, separate from the facility licences above.
+export const FSSAI_REGISTRATION = {
+  number: "20726051000983",
+  name: "Nutraciti International Private Limited",
+  kindOfBusiness: "Wholesaler",
+  issuingAuthority: "Ahmedabad",
+  issuedOn: "26 November 2026",
+  feePaidUpTo: "25 November 2036",
+} as const;
+
 // Homepage trust strip. Each entry links to the About page certifications block.
 export const TRUST_STRIP = [
   { strong: "ISO 9001:2015 Certified", rest: "manufacturing facility", icon: "verified" },

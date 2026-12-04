@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import XLogo from "@/components/icons/XLogo";
 import {
-  CERTIFICATIONS, COMPANY_REGISTRATIONS, EMAIL, FACILITY_LICENCES, MALAYSIA_OFFICE, OFFICE_ADDRESS,
+  CERTIFICATIONS, COMPANY_REGISTRATIONS, EMAIL, FACILITY_LICENCES, FSSAI_REGISTRATION, MALAYSIA_OFFICE, OFFICE_ADDRESS,
   PHONE_DISPLAY, PHONE_TEL, RND_ADDRESS, SITE_DOMAIN, SITE_ORIGIN, SOCIAL_LINKS,
 } from "@/lib/brand";
 
@@ -139,7 +139,19 @@ export default function AboutContent() {
           </ul>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter mt-space-lg">
             <div className="bg-background-base border border-border-subtle rounded-xl p-space-lg"><h3 className="font-headline-sm text-headline-sm text-text-heading">Facility licences and registrations</h3><ul className="mt-space-md space-y-2">{FACILITY_LICENCES.map((x) => (<li key={x} className="flex items-start gap-2 font-body-sm text-body-sm text-on-surface-variant"><Icon name="check_circle" className="text-[16px] text-primary-container mt-0.5" />{x}</li>))}</ul></div>
-            <div className="bg-background-base border border-border-subtle rounded-xl p-space-lg"><h3 className="font-headline-sm text-headline-sm text-text-heading">Company</h3><ul className="mt-space-md space-y-2">{COMPANY_REGISTRATIONS.map((x) => (<li key={x} className="flex items-start gap-2 font-body-sm text-body-sm text-on-surface-variant"><Icon name="check_circle" className="text-[16px] text-primary-container mt-0.5" />{x}</li>))}</ul></div>
+            <div className="bg-background-base border border-border-subtle rounded-xl p-space-lg"><h3 className="font-headline-sm text-headline-sm text-text-heading">Company</h3><ul className="mt-space-md space-y-2">{COMPANY_REGISTRATIONS.map((x) => (<li key={x} className="flex items-start gap-2 font-body-sm text-body-sm text-on-surface-variant"><Icon name="check_circle" className="text-[16px] text-primary-container mt-0.5" />{x}</li>))}</ul>
+              <div id="fssai" className="mt-space-md pt-space-md border-t border-border-subtle scroll-mt-24">
+                <p className="flex items-start gap-2 font-body-sm text-body-sm font-semibold text-text-heading"><Icon name="check_circle" className="text-[16px] text-primary-container mt-0.5" />FSSAI registered</p>
+                <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 font-body-sm text-body-sm text-on-surface-variant">
+                  <dt className="text-text-muted">Registration no.</dt><dd className="font-mono-clinical text-text-heading">{FSSAI_REGISTRATION.number}</dd>
+                  <dt className="text-text-muted">Registered name</dt><dd>{FSSAI_REGISTRATION.name}</dd>
+                  <dt className="text-text-muted">Kind of business</dt><dd>{FSSAI_REGISTRATION.kindOfBusiness}</dd>
+                  <dt className="text-text-muted">Issuing authority</dt><dd>{FSSAI_REGISTRATION.issuingAuthority}</dd>
+                  <dt className="text-text-muted">Issued on</dt><dd>{FSSAI_REGISTRATION.issuedOn}</dd>
+                  <dt className="text-text-muted">Fee paid up to</dt><dd>{FSSAI_REGISTRATION.feePaidUpTo}</dd>
+                </dl>
+              </div>
+            </div>
           </div>
         </div>
       </section>
