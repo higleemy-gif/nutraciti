@@ -18,16 +18,11 @@ const nextConfig = {
       toProduct("premium-ayurvedic-hair-growth-serum", "ayurvedic-anti-hair-treatment"),
       toProduct("ayurvedic-hair-oil", "18-herbs-hair-oil"),
       toProduct("ana-ayurvedic-face-mask", "ana-ayurvedic-bouncy-firm-face-sleeping-mask"),
-      // QORZÉL™ and ZÉHÉRA™ pages that were live briefly on 3 and 4 Dec 2026.
-      toProduct("qorzel-ana-sleeping-mask", "ana-ayurvedic-bouncy-firm-face-sleeping-mask"),
-      toProduct("qorzel-ana-bouncy-firm-sleeping-mask", "ana-ayurvedic-bouncy-firm-face-sleeping-mask"),
-      toProduct("qorzel-brightening-dark-spot-serum", "ayurvedic-pigmentation-face-serum"),
-      toProduct("qorzel-brightening-dark-spot-corrector-face-serum", "ayurvedic-pigmentation-face-serum"),
-      toProduct("qorzel-age-defying-collagen-cream", "ayurvedic-anti-aging-collagen-night-cream"),
-      toProduct("zehera-hair-fall-control-serum", "ayurvedic-anti-hair-treatment"),
-      // Hidden until the owner confirms them (guide 9.8). Temporary, so they can return.
-      { source: "/products/collagen-capsules", destination: "/shop", permanent: false },
-      { source: "/products/lustrous-sandalwood-body-wash", destination: "/shop", permanent: false },
+      // Alternate QORZÉL™ slugs to the restored QORZÉL™ product pages. The QORZÉL™ and
+      // ZÉHÉRA™ products, Collagen Capsules and the body wash are listed again, so their
+      // own slugs are not redirected.
+      toProduct("qorzel-ana-bouncy-firm-sleeping-mask", "qorzel-ana-sleeping-mask"),
+      toProduct("qorzel-brightening-dark-spot-corrector-face-serum", "qorzel-brightening-dark-spot-serum"),
       // Online ordering is closed, so the cart is always empty. Guide 14.4: with no valid
       // order, checkout and order confirmation send the visitor to the cart. Remove these
       // two when a real checkout and order system are built.

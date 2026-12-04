@@ -5,7 +5,7 @@ import { type ProductCategory } from "@/components/shop/ProductCard";
 export const CARE_AREAS = ["Skin Care", "Hair Care", "Body Care", "Wellness"] as const;
 
 // Areas that currently have buyable products, in Shop page display order.
-export const PRODUCT_CATEGORIES: ProductCategory[] = ["Skin Care", "Hair Care"];
+export const PRODUCT_CATEGORIES: ProductCategory[] = ["Skin Care", "Hair Care", "Body Care", "Wellness"];
 
 // "Skin Care" -> "skin-care", used for /shop?category= links.
 export function categorySlug(c: string): string {

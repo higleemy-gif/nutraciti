@@ -8,8 +8,13 @@ import { type Product } from "@/components/shop/ProductCard";
 // until the owner confirms them.
 // SEO titles and descriptions come from the guide's section 9. "Free shipping above
 // ₹499" is left out of every description until the owner confirms the shipping terms.
-// Collagen Capsules and Lustrous Sandalwood Body Wash are not listed (guide 9.8).
+// The owner asked for the earlier products to stay on the site. They follow the seven
+// above: the QORZÉL™ and ZÉHÉRA™ products with their Annexure 1 text, then Collagen
+// Capsules and Lustrous Sandalwood Body Wash with only the facts printed on the pack.
 const NO_PRICE = { priceNum: 0, priceText: "0" };
+
+export const QORZEL = "QORZÉL™";
+export const ZEHERA = "ZÉHÉRA™";
 
 export const CATALOG: Product[] = [
   {
@@ -210,6 +215,167 @@ export const CATALOG: Product[] = [
       badges: ["Paraben-free"],
       declarations: { commonName: "Hair oil" },
     },
+  },
+  {
+    id: "zehera-hair-fall-control-serum",
+    slug: "zehera-hair-fall-control-serum",
+    name: `${ZEHERA} Premium Ayurvedic Hair Fall Control Serum`,
+    category: "Hair Care",
+    productType: "Hair serum",
+    descriptor: "Stronger Roots. Nourished Scalp. Healthier-Looking Hair.",
+    seoTitle: "ZÉHÉRA Premium Ayurvedic Hair Fall Control Serum | Nutraciti",
+    metaDescription: "A lightweight, leave-on scalp serum with Ayurvedic botanical extracts and modern hair-care ingredients, to nourish the scalp and strengthen hair from the roots.",
+    size: "50 ml",
+    img: "/products/zehera-hair-fall-control-serum.jpeg",
+    imageAlt: "ZÉHÉRA Premium Ayurvedic Hair Fall Control Serum boxes, front, ingredients and back panels",
+    ...NO_PRICE,
+    status: "available",
+    details: {
+      overview:
+        "A lightweight, leave-on scalp serum with a powerful combination of Ayurvedic botanical extracts and modern hair-care ingredients. Helps nourish the scalp, strengthen hair from the roots and reduce the appearance of hair fall associated with weak and fragile hair.",
+      benefits: [
+        { title: "Ayurvedic Botanical Complex", body: "Green Tea, Mandukparni, Rosemary, Coffee, Ashwagandha, Neeli, Bhringraj, Amla, Rice Protein and Karanja Oil." },
+        { title: "Advanced Root & Scalp Care", body: "AnaGain + Caffeine, Niacinamide, Zinc PCA, Zinc Gluconate, D-Panthenol (Provitamin B5), Sodium Hyaluronate and Glycerin." },
+        { title: "Benefits", points: ["Stronger roots", "Reduced hair fall appearance", "Nourished scalp", "Healthier, fuller-looking hair", "Hydrated scalp without greasiness"] },
+      ],
+      keyIngredients: [
+        { title: "Ayurvedic Botanicals", items: ["Green Tea", "Mandukparni", "Rosemary", "Coffee", "Ashwagandha", "Neeli", "Bhringraj", "Amla", "Rice Protein", "Karanja Oil"] },
+        { title: "Root & Scalp Actives", items: ["AnaGain", "Caffeine", "Niacinamide", "Zinc PCA", "Zinc Gluconate", "D-Panthenol (Provitamin B5)", "Sodium Hyaluronate", "Glycerin"] },
+      ],
+      howToUse: ["Apply a few drops directly onto clean, dry or slightly damp scalp.", "Massage with fingertips until absorbed.", "Do not rinse.", "Use once or twice daily for best results."],
+      badges: ["Ayurvedic Wisdom", "Modern Hair Science", "No Rinse Formula"],
+      declarations: { commonName: "Hair serum", netQuantity: "50 ml" },
+    },
+  },
+  {
+    id: "qorzel-ana-sleeping-mask",
+    slug: "qorzel-ana-sleeping-mask",
+    name: `${QORZEL} Ana Bouncy & Firm Sleeping Mask`,
+    category: "Skin Care",
+    productType: "Mask",
+    concerns: ["Night care", "Dull skin"],
+    descriptor: "Wake Up to Soft, Hydrated & Bouncy-Looking Skin",
+    seoTitle: "QORZÉL Ana Bouncy and Firm Sleeping Mask | Nutraciti",
+    metaDescription: "An overnight skincare mask with botanical extracts, skin-conditioning oils, ceramide, niacinamide and hydrating ingredients, for softer, smoother, hydrated-feeling skin.",
+    size: "50 g",
+    img: "/products/qorzel-ana-sleeping-mask.jpeg",
+    imageAlt: "QORZÉL Ana Bouncy and Firm Sleeping Mask jar and box",
+    ...NO_PRICE,
+    status: "available",
+    details: {
+      overview:
+        "A luxurious overnight skincare mask thoughtfully formulated with a blend of botanical extracts, skin-conditioning oils, ceramide, niacinamide and hydrating ingredients. While you sleep, the formula helps replenish moisture, support the skin's natural barrier and improve the appearance of skin texture. With regular use, skin feels softer, smoother, deeply hydrated and more supple, with a fresh, healthy-looking glow.",
+      benefits: [
+        { title: "Deep & Lasting Hydration", body: "Betaine, Beta Glucan, Pentavitin and D-Panthenol help attract and retain moisture, supporting softer, plumper skin overnight." },
+        { title: "Bouncy & Firm-Looking Skin", body: "Hydration and skin-conditioning ingredients help improve suppleness and give a smoother, bouncier, firmer-looking appearance." },
+        { title: "Supports the Skin Barrier", body: "Ceramide and Squalane help support the skin's natural moisture barrier and reduce dryness." },
+        { title: "Bright & Even-Looking Complexion", body: "Niacinamide and Tranexamic Acid help improve dullness and uneven skin tone." },
+        { title: "Botanical Skin Care", body: "Calendula, Pink Lotus, White Tea, Indian Water Lily, Sandalwood Extract, Jojoba Oil and Peach Oil." },
+      ],
+      keyIngredients: [
+        { title: "Botanicals & Oils", items: ["Calendula", "Pink Lotus", "White Tea", "Indian Water Lily", "Sandalwood Extract", "Jojoba Oil", "Peach Oil"] },
+        { title: "Skin Actives", items: ["Ceramide", "Squalane", "Niacinamide", "Tranexamic Acid", "Betaine", "Beta Glucan", "Pentavitin", "D-Panthenol"] },
+      ],
+      howToUse: ["Apply an even layer to clean face and neck before bedtime.", "Leave on overnight and rinse off the next morning.", "Use 2 to 3 times a week."],
+      badges: ["Blended with Essential Oils", "No Paraben & Sulfate", "No Silicone"],
+      declarations: { commonName: "Face sleeping mask", netQuantity: "50 g" },
+    },
+  },
+  {
+    id: "qorzel-dark-spot-serum",
+    slug: "qorzel-brightening-dark-spot-serum",
+    name: `${QORZEL} Premium Ayurvedic Brightening & Dark Spot Corrector Face Serum`,
+    category: "Skin Care",
+    productType: "Serum",
+    concerns: ["Uneven tone", "Dull skin"],
+    descriptor: "Brighter. Clearer. More Even-Looking Skin.",
+    seoTitle: "QORZÉL Brightening and Dark Spot Corrector Face Serum | Nutraciti",
+    metaDescription: "A lightweight face serum with papaya, saffron, licorice root, niacinamide, alpha arbutin and a vitamin C derivative, for the look of dark spots, dullness and uneven tone.",
+    size: "30 ml",
+    img: "/products/qorzel-brightening-dark-spot-serum.jpeg",
+    imageAlt: "QORZÉL Premium Ayurvedic Brightening and Dark Spot Corrector Face Serum bottle and box",
+    ...NO_PRICE,
+    status: "available",
+    details: {
+      overview:
+        "A lightweight face serum formulated with Papaya Extract, Orange Peel Extract, Grapefruit Extract, Saffron, Licorice Root Extract and Mandarin Oil, complemented by Niacinamide, Alpha Arbutin, Ethyl Ascorbic Acid, Hyaluronic Acid and Ceramide Complex. Designed to improve the appearance of dark spots, dullness and uneven skin tone, while providing hydration and skin barrier support.",
+      benefits: [
+        { title: "Powerful Botanical Brightening Complex", body: "Papaya, Orange Peel, Grapefruit, Saffron, Licorice Root and Mandarin Oil, with Niacinamide, Alpha Arbutin and Ethyl Ascorbic Acid (Vitamin C derivative)." },
+        { title: "Hydration & Skin Barrier Support", body: "Hyaluronic Acid, Polyglutamic Acid, Betaine, Aquaxyl, D-Panthenol, Glycerine and Ceramide Complex." },
+        { title: "What Your Skin Can Experience", points: ["Visibly reduced dark spots", "Brighter complexion", "Improved hydration", "Softer, smoother skin", "Natural radiance"] },
+      ],
+      keyIngredients: [
+        { title: "Botanical Brightening Complex", items: ["Papaya Extract", "Orange Peel Extract", "Grapefruit Extract", "Saffron", "Licorice Root Extract", "Mandarin Oil"] },
+        { title: "Brightening Actives", items: ["Niacinamide", "Alpha Arbutin", "Ethyl Ascorbic Acid (Vitamin C derivative)"] },
+        { title: "Hydration & Barrier", items: ["Hyaluronic Acid", "Polyglutamic Acid", "Betaine", "Aquaxyl", "D-Panthenol", "Glycerine", "Ceramide Complex"] },
+      ],
+      howToUse: ["Apply a few drops to clean, dry skin.", "Spread over the face using your fingertips.", "Allow to absorb fully.", "Follow with moisturiser and sunscreen."],
+      badges: ["No Paraben", "No Silicone", "Blended with Essential Oils"],
+      declarations: { commonName: "Face serum", netQuantity: "30 ml" },
+    },
+  },
+  {
+    id: "qorzel-collagen-cream",
+    slug: "qorzel-age-defying-collagen-cream",
+    name: `${QORZEL} Age Defying Collagen Cream`,
+    category: "Skin Care",
+    productType: "Face cream",
+    concerns: ["Dull skin"],
+    descriptor: "Nourish. Hydrate. Restore Your Skin's Youthful-Looking Glow.",
+    seoTitle: "QORZÉL Age Defying Collagen Cream | Nutraciti",
+    metaDescription: "A daily face cream with natural collagen, peptides, niacinamide, ceramide complex, hyaluronic acid and botanical extracts, for skin that feels hydrated, smooth and supple.",
+    size: "50 g",
+    img: "/products/qorzel-age-defying-collagen-cream.jpeg",
+    imageAlt: "QORZÉL Age Defying Collagen cream jar and box",
+    ...NO_PRICE,
+    status: "available",
+    details: {
+      overview:
+        "A luxurious daily skincare formula created to help skin feel deeply hydrated, smooth, supple and nourished. Powered by Natural Collagen and enriched with botanical extracts, nourishing oils, Niacinamide, Ceramide Complex, Hyaluronic Acid and Peptides.",
+      benefits: [
+        { title: "The Power of Collagen", body: "Natural Collagen and Peptides help condition the skin and improve the appearance of softness, smoothness and suppleness." },
+        { title: "Hydration & Skin Barrier Care", body: "Hyaluronic Acid, Glycerine and Ceramide Complex support hydration and the skin's natural moisture barrier." },
+        { title: "Botanical Care for Radiant Skin", body: "Licorice Root, Rice Ferment, Jasmine Sambac, Milk Thistle, Bakuchi, Aloe Vera, Sweet Almond Oil and Rosehip Seed Oil." },
+        { title: "What Your Skin Can Experience", points: ["Long-lasting moisturisation", "Smoother appearance", "Plumper look", "Improved radiance", "Reduced dullness"] },
+      ],
+      keyIngredients: [
+        { title: "Collagen & Actives", items: ["Natural Collagen", "Peptides", "Niacinamide", "Ceramide Complex", "Hyaluronic Acid", "Glycerine"] },
+        { title: "Botanicals & Oils", items: ["Licorice Root", "Rice Ferment", "Jasmine Sambac", "Milk Thistle", "Bakuchi", "Aloe Vera", "Sweet Almond Oil", "Rosehip Seed Oil"] },
+      ],
+      howToUse: ["Apply a few drops to clean, dry skin.", "Gently spread over the face using your fingertips.", "Follow with sunscreen for daytime use."],
+      badges: ["Blended with Essential Oils", "No Paraben & Sulfate", "No Silicone"],
+      declarations: { commonName: "Face cream", netQuantity: "50 g" },
+    },
+  },
+  {
+    id: "collagen-capsules",
+    slug: "collagen-capsules",
+    name: "Collagen Capsules",
+    category: "Wellness",
+    productType: "Capsules",
+    descriptor: "Ayurvedic collagen blend with natural extracts, vitamins and minerals. Dietary supplement.",
+    seoTitle: "Collagen Capsules | Nutraciti",
+    metaDescription: "Nutraciti Ayurvedic Collagen Capsules, a dietary supplement with an Ayurvedic collagen blend, natural extracts, vitamins and minerals. 60 capsules.",
+    size: "60 capsules",
+    img: "/products/collagen-capsules.png",
+    imageAlt: "Nutraciti Ayurvedic Collagen Capsules bottle and box",
+    ...NO_PRICE,
+    status: "available",
+  },
+  {
+    id: "sandalwood-body-wash",
+    slug: "lustrous-sandalwood-body-wash",
+    name: "Lustrous Sandalwood Body Wash",
+    category: "Body Care",
+    productType: "Body wash",
+    descriptor: "Foam body wash with sandalwood.",
+    seoTitle: "Lustrous Sandalwood Body Wash | Nutraciti",
+    metaDescription: "Nutraciti foam body wash with sandalwood. 200 ml.",
+    size: "200 ml",
+    img: "/products/lustrous-sandalwood-body-wash.png",
+    imageAlt: "Nutraciti Sandalwood Foam Body Wash bottle with sandalwood logs",
+    ...NO_PRICE,
+    status: "available",
   },
 ];
 
